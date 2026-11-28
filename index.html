@@ -3,18 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<<<<<<< HEAD
-<title>Alen Khachatryan — Portfolio</title>
-=======
 <title>Alen Khachatryan | Portfolio</title>
->>>>>>> 4c31de1 (fixed all)
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
 
   <!-- PRELOADER -->
   <div class="preloader" id="preloader">
@@ -26,7 +22,7 @@
       <div class="preloader-track">
         <div class="preloader-fill" id="loaderFill"></div>
       </div>
-      <div class="preloader-logs" id="loaderLog">[ OK ] Initializing environment...</div>
+      <div class="preloader-logs" id="loaderLog"><span>[ OK ]</span> Initializing environment...</div>
     </div>
   </div>
 
@@ -92,15 +88,9 @@
       </div>
       <div class="about-grid">
         <div class="about-text">
-<<<<<<< HEAD
-          <p>Junior+ разработчик из Армении. Учился программированию в школе <strong>Smart Code</strong>, а дальше двигаюсь сам — через пет-проекты и практику.</p>
-          <p>Программирую уже 2 года. Пишу фронтенд на <strong>React</strong> (плюс HTML/CSS/JS в основе) и бэкенд на <strong>FastAPI</strong>. Ещё не работал в крупных коммерческих проектах, зато собрал несколько pet-проектов, чтобы разобраться, как всё устроено от и до.</p>
-          <p>Хобби — это же и работа: когда скучно, сажусь и делаю очередной pet-проект.</p>
-=======
           <p>Junior+ разработчик из Армении. Учился программированию в школе <strong>Smart Code</strong>, а дальше двигаюсь сам, через пет-проекты и практику.</p>
           <p>Программирую уже 3 года. Пишу фронтенд на <strong>React</strong> (плюс HTML/CSS/JS в основе) и бэкенд на <strong>FastAPI</strong>. Ещё не работал в крупных коммерческих проектах, зато собрал несколько pet-проектов, чтобы разобраться, как всё устроено от и до.</p>
           <p>Хобби это же и работа: когда скучно, сажусь и делаю очередной pet-проект.</p>
->>>>>>> 4c31de1 (fixed all)
         </div>
         <div class="stack">
           <div class="stack-row"><span>Языки</span><span>Python, JavaScript</span></div>
@@ -225,6 +215,55 @@
         burgerBtn.setAttribute('aria-expanded', 'false');
       });
     });
+
+    // Preloader logic
+    const preloader = document.getElementById('preloader');
+    const loaderFill = document.getElementById('loaderFill');
+    const loaderPercent = document.getElementById('loaderPercent');
+    const loaderLog = document.getElementById('loaderLog');
+
+    const bootSteps = [
+      { at: 15, text: '<span>[ OK ]</span> Loading React & FastAPI modules...' },
+      { at: 45, text: '<span>[ OK ]</span> Mounting pet-projects...' },
+      { at: 75, text: '<span>[ OK ]</span> Starting zsh session...' },
+      { at: 95, text: '<span>[ OK ]</span> Ready.' }
+    ];
+
+    let progress = 0;
+
+    function finishPreloader() {
+      sessionStorage.setItem('visited', 'true');
+      preloader.classList.add('done');
+      document.body.classList.remove('loading');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 700);
+    }
+
+    if (sessionStorage.getItem('visited')) {
+      preloader.style.display = 'none';
+      document.body.classList.remove('loading');
+    } else if (preloader && loaderFill && loaderPercent && loaderLog) {
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 12) + 5;
+        if (progress > 100) progress = 100;
+
+        loaderFill.style.width = progress + '%';
+        loaderPercent.textContent = progress + '%';
+
+        const currentStep = bootSteps.slice().reverse().find(step => progress >= step.at);
+        if (currentStep) {
+          loaderLog.innerHTML = currentStep.text;
+        }
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(finishPreloader, 220);
+        }
+      }, 60);
+    } else {
+      document.body.classList.remove('loading');
+    }
   </script>
 </body>
 </html>
