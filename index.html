@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alen Khachatryan — Портфолио</title>
+<title>Alen Khachatryan — Portfolio</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,16 +12,17 @@
 </head>
 <body>
 
+  <div class="preloader" id="preloader">
+    <div class="preloader-text">
+      <span id="preloaderLine"></span><span class="preloader-cursor"></span>
+    </div>
+  </div>
+
   <div class="titlebar">
     <div class="titlebar-inner">
-      <div style="display:flex; align-items:center;">
-        <div class="dots">
-          <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
-        </div>
-        <span class="path">~/alen-khachatryan/portfolio</span>
-      </div>
+      <span class="brand">Alen Khachatryan</span>
       <nav>
-        <a href="#about">о-мне</a>
+        <a href="#about">обо-мне</a>
         <a href="#projects">проекты</a>
         <a href="#education">обучение</a>
         <a href="#contact">контакты</a>
@@ -32,7 +33,7 @@
     </div>
     <nav class="mobile-nav" id="mobileNav">
       <div class="mobile-nav-inner">
-        <a href="#about">о-мне</a>
+        <a href="#about">обо-мне</a>
         <a href="#projects">проекты</a>
         <a href="#education">обучение</a>
         <a href="#contact">контакты</a>
@@ -75,7 +76,7 @@
     <section id="about">
       <div class="section-head">
         <span class="section-tag">01</span>
-        <h2 class="section-title">// о-мне</h2>
+        <h2 class="section-title">// обо-мне</h2>
       </div>
       <div class="about-grid">
         <div class="about-text">
@@ -98,13 +99,10 @@
         <span class="section-tag">02</span>
         <h2 class="section-title">// проекты</h2>
       </div>
-      <div class="tree-root">~/projects $ ls -la</div>
-
       <div class="projects">
         <div class="project">
-          <div class="project-branch">├─</div>
           <div>
-            <div class="project-name">Weather_react <span class="project-ext">/main</span></div>
+            <div class="project-name">Weather_react</div>
             <div class="project-desc">Сайт прогноза погоды. Запрос к погодному API и отображение текущих условий по городу.</div>
             <div class="project-tags">
               <span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">API</span>
@@ -114,9 +112,8 @@
         </div>
 
         <div class="project">
-          <div class="project-branch">├─</div>
           <div>
-            <div class="project-name">Currency-converter <span class="project-ext">/main</span></div>
+            <div class="project-name">Currency-converter</div>
             <div class="project-desc">Конвертер валют с актуальным курсом обмена между разными валютами.</div>
             <div class="project-tags">
               <span class="tag">JavaScript</span><span class="tag">API</span>
@@ -126,27 +123,25 @@
         </div>
 
         <div class="project">
-          <div class="project-branch">├─</div>
           <div>
-            <div class="project-name">Todo-list-with-db <span class="project-ext">/main</span></div>
-            <div class="project-desc">To-do список с сохранением задач в базе данных — не просто список в памяти, а с постоянным хранением.</div>
+            <div class="project-name">full-stack-todoList</div>
+            <div class="project-desc">To-do приложение с разделением на клиент и сервер — задачи хранятся в базе данных, а не только в памяти браузера.</div>
             <div class="project-tags">
-              <span class="tag">JavaScript</span><span class="tag">DB</span>
+              <span class="tag">React</span><span class="tag">Backend</span><span class="tag">DB</span>
             </div>
           </div>
-          <a href="https://github.com/Alen720/Todo-list-with-db" class="project-link" target="_blank" rel="noopener">открыть</a>
+          <a href="https://github.com/Alen720/full-stack-todoList" class="project-link" target="_blank" rel="noopener">открыть</a>
         </div>
 
         <div class="project">
-          <div class="project-branch">└─</div>
           <div>
-            <div class="project-name">film-searcher <span class="project-ext">/main</span></div>
-            <div class="project-desc">Поиск фильмов через внешнее API с выводом информации по запросу.</div>
+            <div class="project-name">URL-Shortener</div>
+            <div class="project-desc">Сокращатель ссылок: превращает длинный URL в короткую 6-символьную ссылку, делает редирект и считает переходы по ней.</div>
             <div class="project-tags">
-              <span class="tag">JavaScript</span><span class="tag">API</span>
+              <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLite</span><span class="tag">Docker</span>
             </div>
           </div>
-          <a href="https://github.com/Alen720/film-searcher" class="project-link" target="_blank" rel="noopener">открыть</a>
+          <a href="https://github.com/Alen720/URL-Shortener" class="project-link" target="_blank" rel="noopener">открыть</a>
         </div>
       </div>
 
@@ -179,11 +174,11 @@
         <span class="section-tag">04</span>
         <h2 class="section-title">// контакты</h2>
       </div>
-      <div class="contact-terminal">
-        <div class="line"><span class="prompt">$</span><span class="cmd">cat contact.txt</span></div>
+      <div class="contact-card">
+        <p class="contact-lead">Открыт для предложений по стажировкам и junior-позициям. Проще всего написать в Telegram.</p>
         <div class="contact-list">
-          <a href="https://github.com/Alen720" target="_blank" rel="noopener">github.com/Alen720</a>
-          <a href="https://t.me/systemd_dev" target="_blank" rel="noopener">t.me/systemd_dev</a>
+          <a href="https://t.me/systemd_dev" target="_blank" rel="noopener">Telegram — @systemd_dev</a>
+          <a href="https://github.com/Alen720" target="_blank" rel="noopener">GitHub — github.com/Alen720</a>
         </div>
       </div>
     </section>
@@ -195,6 +190,38 @@
   </footer>
 
   <script>
+    (function(){
+      const text = "whoami → Alen Khachatryan";
+      const el = document.getElementById('preloaderLine');
+      const preloader = document.getElementById('preloader');
+      if (!el || !preloader) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function hide(){
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 500);
+      }
+
+      if (reduceMotion) { hide(); return; }
+
+      let i = 0;
+      function type(){
+        if (i <= text.length){
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(type, 28);
+        } else {
+          setTimeout(hide, 350);
+        }
+      }
+      type();
+
+      window.addEventListener('load', () => {
+        setTimeout(() => { if (!preloader.classList.contains('hidden')) hide(); }, 2200);
+      });
+    })();
+
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileNav = document.getElementById('mobileNav');
 

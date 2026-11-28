@@ -24,7 +24,7 @@
 
   .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
 
-  /* ---------- top bar: fake window chrome, acts as nav ---------- */
+  /* ---------- top bar ---------- */
   .titlebar{
     position:sticky; top:0; z-index:50;
     background:rgba(10,10,10,0.92);
@@ -36,14 +36,14 @@
     display:flex; align-items:center; justify-content:space-between;
     height:52px;
   }
+  .brand{
+    font-size:14px; font-weight:600; letter-spacing:-0.01em; color:var(--fg);
+  }
   .dots{ display:flex; gap:7px; }
   .dot{ width:11px; height:11px; border-radius:50%; border:1px solid var(--fg-mute); }
   .dot-red{ background:#ff5f57; border-color:#e0443e; }
   .dot-yellow{ background:#ffbd2e; border-color:#dea123; }
   .dot-green{ background:#28c840; border-color:#1aab29; }
-  .path{
-    font-family:var(--mono); font-size:12.5px; color:var(--fg-dim);
-  }
   nav{ display:flex; gap:22px; font-family:var(--mono); font-size:12.5px; }
   nav a{ color:var(--fg-dim); transition:color .15s; }
   nav a:hover{ color:var(--fg); }
@@ -199,27 +199,25 @@
     font-family:var(--mono); font-size:12.5px;
   }
   .stack-row{
-    display:flex; justify-content:space-between;
+    display:grid;
+    grid-template-columns: 96px 1fr;
+    gap:16px;
     padding:9px 0; border-bottom:1px solid var(--line);
     color:var(--fg-dim);
   }
-  .stack-row span:last-child{ color:var(--fg); }
+  .stack-row span:last-child{ color:var(--fg); text-align:left; }
 
-  /* ---------- projects: file-tree style ---------- */
-  .tree-root{ font-family:var(--mono); font-size:13px; color:var(--fg-mute); margin-bottom:18px; }
+  /* ---------- projects ---------- */
   .projects{ display:flex; flex-direction:column; }
   .project{
-    display:grid; grid-template-columns: 30px 1fr auto;
+    display:grid; grid-template-columns: 1fr auto;
     gap:14px; align-items:start;
     padding:22px 0; border-bottom:1px solid var(--line);
   }
   .project:first-child{ padding-top:0; }
-  .project-branch{ font-family:var(--mono); color:var(--fg-mute); font-size:14px; padding-top:3px; }
   .project-name{
     font-size:17px; font-weight:600; margin-bottom:6px;
-    display:flex; align-items:center; gap:10px;
   }
-  .project-ext{ font-family:var(--mono); font-size:12px; color:var(--fg-mute); font-weight:400; }
   .project-desc{ color:var(--fg-dim); font-size:14px; max-width:56ch; margin-bottom:10px; }
   .project-tags{ display:flex; gap:8px; flex-wrap:wrap; }
   .tag{
@@ -251,14 +249,17 @@
   .commit-desc{ font-size:13px; color:var(--fg-dim); max-width:56ch; font-family:var(--sans); }
 
   /* ---------- contact ---------- */
-  .contact-terminal{
+  .contact-card{
     background:var(--bg-panel); border:1px solid var(--line); border-radius:8px;
-    padding:30px 26px; font-family:var(--mono); font-size:14px;
+    padding:30px 26px;
   }
-  .contact-list{ margin-top:18px; display:flex; flex-direction:column; gap:10px; }
-  .contact-list a{ color:var(--fg-dim); font-size:13.5px; transition:color .15s; }
+  .contact-lead{ color:var(--fg-dim); font-size:14.5px; max-width:52ch; }
+  .contact-list{ margin-top:20px; display:flex; flex-direction:column; gap:12px; }
+  .contact-list a{
+    font-family:var(--mono); color:var(--fg-dim); font-size:13.5px;
+    transition:color .15s;
+  }
   .contact-list a:hover{ color:var(--fg); }
-  .contact-list a::before{ content:"↳ "; color:var(--fg-mute); }
 
   footer{
     padding:30px 0 50px; border-top:1px solid var(--line);
@@ -277,12 +278,31 @@
     .burger{ display:flex; }
     .avatar{ width:56px; height:56px; }
     .about-grid{ grid-template-columns:1fr; gap:32px; }
-    .project{ grid-template-columns: 24px 1fr; }
-    .project-link{ grid-column:2; padding-top:0; }
+    .stack-row{ grid-template-columns:1fr; gap:4px; }
+    .project{ grid-template-columns: 1fr; }
+    .project-link{ grid-column:1; padding-top:0; }
     .commit{ grid-template-columns:1fr; gap:6px; }
     footer{ flex-direction:column; gap:8px; }
   }
   @media (prefers-reduced-motion: reduce){
     .cursor{ animation:none; }
     html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- preloader ---------- */
+  .preloader{
+    position:fixed; inset:0; z-index:999;
+    background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    transition:opacity .45s ease;
+  }
+  .preloader.hidden{ opacity:0; pointer-events:none; }
+  .preloader-text{
+    font-family:var(--mono); font-size:15px; color:var(--fg-dim);
+    white-space:nowrap;
+  }
+  .preloader-cursor{
+    display:inline-block; width:8px; height:16px; background:var(--cursor);
+    margin-left:3px; vertical-align:-3px;
+    animation:blink 1s step-end infinite;
   }
