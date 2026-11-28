@@ -20,6 +20,79 @@
   }
   ::selection{ background:var(--fg); color:var(--bg); }
 
+  /* ---------- preloader ---------- */
+  body.loading {
+    overflow: hidden;
+  }
+
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.5s ease;
+  }
+
+  .preloader.done {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  .preloader-box {
+    width: 100%;
+    max-width: 380px;
+    font-family: var(--mono);
+  }
+
+  .preloader-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .preloader-title {
+    color: var(--fg-dim);
+  }
+
+  .preloader-percent {
+    color: var(--fg);
+    font-weight: 700;
+  }
+
+  .preloader-track {
+    width: 100%;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .preloader-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--fg);
+    transition: width 0.1s linear;
+  }
+
+  .preloader-logs {
+    font-size: 11.5px;
+    color: var(--fg-mute);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .preloader-logs span {
+    color: #5f8f5f; /* тот же зеленый, что и у .prompt в терминале */
+  }
+
   a{ color:inherit; text-decoration:none; }
 
   .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
