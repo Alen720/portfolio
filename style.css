@@ -288,21 +288,3 @@
     .cursor{ animation:none; }
     html{ scroll-behavior:auto; }
   }
-
-  /* ---------- preloader ---------- */
-  .preloader{
-    position:fixed; inset:0; z-index:999;
-    background:var(--bg);
-    display:flex; align-items:center; justify-content:center;
-    transition:opacity .45s ease;
-  }
-  .preloader.hidden{ opacity:0; pointer-events:none; }
-  .preloader-text{
-    font-family:var(--mono); font-size:15px; color:var(--fg-dim);
-    white-space:nowrap;
-  }
-  .preloader-cursor{
-    display:inline-block; width:8px; height:16px; background:var(--cursor);
-    margin-left:3px; vertical-align:-3px;
-    animation:blink 1s step-end infinite;
-  }

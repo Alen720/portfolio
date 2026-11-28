@@ -12,12 +12,6 @@
 </head>
 <body>
 
-  <div class="preloader" id="preloader">
-    <div class="preloader-text">
-      <span id="preloaderLine"></span><span class="preloader-cursor"></span>
-    </div>
-  </div>
-
   <div class="titlebar">
     <div class="titlebar-inner">
       <span class="brand">Alen Khachatryan</span>
@@ -190,38 +184,6 @@
   </footer>
 
   <script>
-    (function(){
-      const text = "whoami → Alen Khachatryan";
-      const el = document.getElementById('preloaderLine');
-      const preloader = document.getElementById('preloader');
-      if (!el || !preloader) return;
-
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function hide(){
-        preloader.classList.add('hidden');
-        setTimeout(() => preloader.remove(), 500);
-      }
-
-      if (reduceMotion) { hide(); return; }
-
-      let i = 0;
-      function type(){
-        if (i <= text.length){
-          el.textContent = text.slice(0, i);
-          i++;
-          setTimeout(type, 28);
-        } else {
-          setTimeout(hide, 350);
-        }
-      }
-      type();
-
-      window.addEventListener('load', () => {
-        setTimeout(() => { if (!preloader.classList.contains('hidden')) hide(); }, 2200);
-      });
-    })();
-
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileNav = document.getElementById('mobileNav');
 
